@@ -1,11 +1,13 @@
+import { generateRealisticOutcomes } from './outcomeGenerator';
+
 // Generate unique vibrant colors for each curriculum
 const generateColor = (index, total) => {
   const hue = (index * 137.508) % 360; // Golden angle for good distribution
   return `hsl(${hue}, 85%, 55%)`;
 };
 
-// School-based curriculum data for the marketplace
-export const curriculums = [
+// Raw curriculum data before enrichment
+const rawCurriculums = [
   // NORTH AMERICA
   {
     id: 1,
@@ -734,7 +736,14 @@ export const curriculums = [
     instructor: "Dr. Elon Research",
     students: 1654
   }
-].map((c, i, arr) => ({ ...c, color: generateColor(i, arr.length) }));
+];
+
+// Enrich curriculums with color and realistic outcome data
+export const curriculums = rawCurriculums.map((c, i, arr) => ({
+  ...c,
+  color: generateColor(i, arr.length),
+  ...generateRealisticOutcomes(c)
+}));
 
 // Convert to GeoJSON for Mapbox
 export const curriculumsGeoJSON = {
@@ -777,5 +786,23 @@ export const searchCurriculums = (query) => {
     c.location.region.toLowerCase().includes(q) ||
     c.description.toLowerCase().includes(q) ||
     c.tags.some(t => t.toLowerCase().includes(q))
+  );
+};
+
+// Get all unique subjects/topics from all curriculums
+export const getAllSubjects = () => {
+  const subjects = new Set();
+  curriculums.forEach(c => {
+    c.topics.forEach(topic => subjects.add(topic));
+  });
+  return Array.from(subjects).sort();
+};
+
+// Filter curriculums by subject/topic
+export const filterBySubject = (subject) => {
+  if (!subject) return curriculums;
+  const s = subject.toLowerCase();
+  return curriculums.filter(c =>
+    c.topics.some(t => t.toLowerCase() === s)
   );
 };

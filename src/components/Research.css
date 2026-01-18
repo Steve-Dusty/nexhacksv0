@@ -350,10 +350,196 @@
   color: #6b7280;
 }
 
+/* Career Outcomes Card */
+.career-outcomes-card,
+.employers-card,
+.industry-card,
+.completion-card,
+.skills-card,
+.career-paths-card,
+.alumni-feedback-card {
+  background: rgba(31, 41, 55, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.career-outcomes-card h4,
+.employers-card h4,
+.industry-card h4,
+.completion-card h4,
+.skills-card h4,
+.career-paths-card h4,
+.alumni-feedback-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3f4f6;
+  margin: 0 0 12px 0;
+}
+
+/* Outcomes Metrics Grid */
+.outcomes-metrics-grid,
+.completion-metrics-grid,
+.alumni-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.outcome-metric,
+.completion-metric,
+.alumni-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: rgba(79, 70, 229, 0.1);
+  border-radius: 6px;
+}
+
+.outcome-metric-value,
+.completion-metric-value,
+.alumni-metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.outcome-metric-label,
+.completion-metric-label,
+.alumni-metric-label {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Employers Chips */
+.employers-chips,
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.employer-chip {
+  padding: 6px 12px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 16px;
+  font-size: 12px;
+  color: #10b981;
+  font-weight: 500;
+}
+
+.skill-chip {
+  padding: 6px 12px;
+  background: rgba(79, 70, 229, 0.15);
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  border-radius: 16px;
+  font-size: 12px;
+  color: #818cf8;
+  font-weight: 500;
+}
+
+/* Industry Distribution Bars */
+.industry-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.industry-bar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.industry-name {
+  font-size: 11px;
+  color: #d1d5db;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.industry-bar-container {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.industry-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.industry-percentage {
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: right;
+}
+
+/* Career Paths List */
+.career-paths-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.career-path-row {
+  display: grid;
+  grid-template-columns: 1fr 50px 60px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  border-radius: 6px;
+}
+
+.career-path-title {
+  font-size: 13px;
+  color: #fbbf24;
+  font-weight: 500;
+}
+
+.career-path-percentage {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.career-path-salary {
+  font-size: 12px;
+  color: #10b981;
+  text-align: right;
+  font-weight: 600;
+}
+
 /* Responsive adjustments */
 @media (max-width: 480px) {
   .research-metrics {
     grid-template-columns: 1fr;
+  }
+
+  .outcomes-metrics-grid,
+  .alumni-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .industry-bar-row {
+    grid-template-columns: 80px 1fr 35px;
+  }
+
+  .career-path-row {
+    grid-template-columns: 1fr 45px 55px;
   }
 }
 

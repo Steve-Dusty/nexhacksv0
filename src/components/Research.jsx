@@ -10,7 +10,9 @@ import {
   Legend,
   ResponsiveContainer,
   Area,
-  AreaChart
+  AreaChart,
+  BarChart,
+  Bar
 } from 'recharts';
 import './Research.css';
 
@@ -329,10 +331,134 @@ function Research({ curriculum }) {
         </div>
       )}
 
+      {/* Career Outcomes Section */}
+      {curriculum?.outcomes && (
+        <div className="career-outcomes-card">
+          <h4>Career Outcomes</h4>
+          <div className="outcomes-metrics-grid">
+            <div className="outcome-metric">
+              <span className="outcome-metric-value">{Math.round(curriculum.outcomes.employmentRate * 100)}%</span>
+              <span className="outcome-metric-label">Employment Rate</span>
+            </div>
+            <div className="outcome-metric">
+              <span className="outcome-metric-value">${(curriculum.outcomes.averageSalary / 1000).toFixed(0)}k</span>
+              <span className="outcome-metric-label">Avg Salary</span>
+            </div>
+            <div className="outcome-metric">
+              <span className="outcome-metric-value">${(curriculum.outcomes.medianSalary / 1000).toFixed(0)}k</span>
+              <span className="outcome-metric-label">Median Salary</span>
+            </div>
+            <div className="outcome-metric">
+              <span className="outcome-metric-value">{curriculum.outcomes.jobPlacementTimeframe} mo</span>
+              <span className="outcome-metric-label">Avg Placement Time</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Top Employers Section */}
+      {curriculum?.outcomes?.topEmployers && curriculum.outcomes.topEmployers.length > 0 && (
+        <div className="employers-card">
+          <h4>Top Employers</h4>
+          <div className="employers-chips">
+            {curriculum.outcomes.topEmployers.map((employer, idx) => (
+              <span key={idx} className="employer-chip">{employer}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Industry Distribution Section */}
+      {curriculum?.outcomes?.industryDistribution && (
+        <div className="industry-card">
+          <h4>Industry Distribution</h4>
+          <div className="industry-bars">
+            {Object.entries(curriculum.outcomes.industryDistribution).map(([industry, percentage]) => (
+              <div key={industry} className="industry-bar-row">
+                <span className="industry-name">{industry}</span>
+                <div className="industry-bar-container">
+                  <div
+                    className="industry-bar-fill"
+                    style={{ width: `${Math.round(percentage * 100)}%` }}
+                  />
+                </div>
+                <span className="industry-percentage">{Math.round(percentage * 100)}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Completion Metrics Section */}
+      {curriculum?.completion && (
+        <div className="completion-card">
+          <h4>Completion Metrics</h4>
+          <div className="completion-metrics-grid">
+            <div className="completion-metric">
+              <span className="completion-metric-value">{Math.round(curriculum.completion.graduationRate * 100)}%</span>
+              <span className="completion-metric-label">Graduation Rate</span>
+            </div>
+            <div className="completion-metric">
+              <span className="completion-metric-value">{curriculum.completion.averageDuration} yrs</span>
+              <span className="completion-metric-label">Avg Duration</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Skills Acquired Section */}
+      {curriculum?.learningOutcomes?.skillsAcquired && curriculum.learningOutcomes.skillsAcquired.length > 0 && (
+        <div className="skills-card">
+          <h4>Skills Acquired</h4>
+          <div className="skills-chips">
+            {curriculum.learningOutcomes.skillsAcquired.map((skill, idx) => (
+              <span key={idx} className="skill-chip">{skill}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Career Paths Section */}
+      {curriculum?.alumni?.careerPaths && curriculum.alumni.careerPaths.length > 0 && (
+        <div className="career-paths-card">
+          <h4>Career Paths</h4>
+          <div className="career-paths-list">
+            {curriculum.alumni.careerPaths.map((path, idx) => (
+              <div key={idx} className="career-path-row">
+                <span className="career-path-title">{path.title}</span>
+                <span className="career-path-percentage">{Math.round(path.percentage * 100)}%</span>
+                <span className="career-path-salary">${(path.averageSalary / 1000).toFixed(0)}k</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Alumni Feedback Section */}
+      {curriculum?.alumni && (
+        <div className="alumni-feedback-card">
+          <h4>Alumni Feedback</h4>
+          <div className="alumni-metrics-grid">
+            <div className="alumni-metric">
+              <span className="alumni-metric-value">{curriculum.alumni.satisfactionScore}/10</span>
+              <span className="alumni-metric-label">Satisfaction Score</span>
+            </div>
+            <div className="alumni-metric">
+              <span className="alumni-metric-value">{Math.round(curriculum.alumni.wouldRecommend * 100)}%</span>
+              <span className="alumni-metric-label">Would Recommend</span>
+            </div>
+            <div className="alumni-metric">
+              <span className="alumni-metric-value">{(curriculum.alumni.totalAlumni / 1000).toFixed(1)}k</span>
+              <span className="alumni-metric-label">Total Alumni</span>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Model Metadata */}
       <div className="model-metadata">
         <span className="metadata-text">
-          Model: {researchData.model_metadata?.model_id || 'N/A'} • 
+          Model: {researchData.model_metadata?.model_id || 'N/A'} •
           All numeric conclusions powered by Woodwide AI
         </span>
       </div>
