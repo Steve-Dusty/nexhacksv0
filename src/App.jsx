@@ -17,6 +17,43 @@ function App() {
   const [activeFilter, setActiveFilter] = useState(null);
   const rotationRef = useRef(null);
 
+  // Comparison state - list of curriculums to compare
+  const [comparisonList, setComparisonList] = useState([]);
+  const [activeComparisonTab, setActiveComparisonTab] = useState(0); // 0-based index, last index = comparison view
+
+  // Add curriculum to comparison list
+  const addToComparison = useCallback((curriculum) => {
+    setComparisonList(prev => {
+      if (prev.find(c => c.id === curriculum.id)) return prev;
+      return [...prev, curriculum];
+    });
+  }, []);
+
+  // Remove curriculum from comparison list
+  const removeFromComparison = useCallback((curriculumId) => {
+    setComparisonList(prev => {
+      const newList = prev.filter(c => c.id !== curriculumId);
+      // Adjust active tab if needed
+      if (activeComparisonTab >= newList.length && newList.length > 0) {
+        setActiveComparisonTab(Math.max(0, newList.length - 1));
+      } else if (newList.length === 0) {
+        setActiveComparisonTab(0);
+      }
+      return newList;
+    });
+  }, [activeComparisonTab]);
+
+  // Check if curriculum is in comparison
+  const isInComparison = useCallback((curriculumId) => {
+    return comparisonList.some(c => c.id === curriculumId);
+  }, [comparisonList]);
+
+  // Clear all comparisons
+  const clearComparison = useCallback(() => {
+    setComparisonList([]);
+    setActiveComparisonTab(0);
+  }, []);
+
   // Filter curriculums and update map
   const filterCurriculums = useCallback((matchingIds) => {
     if (!map.current || !isLoaded) return;
@@ -80,6 +117,16 @@ function App() {
 
     // Auto-show curriculum panel when there are matches
     if (result.matchingIds && result.matchingIds.length > 0) {
+      // Get top 3 matching curriculums for comparison
+      const top3Ids = result.matchingIds.slice(0, 3);
+      const top3Curriculums = top3Ids
+        .map(id => curriculums.find(c => c.id === id))
+        .filter(Boolean);
+
+      // Auto-populate comparison list with top 3
+      setComparisonList(top3Curriculums);
+      setActiveComparisonTab(0);
+
       // Show the first matching curriculum
       const curriculum = curriculums.find(c => c.id === result.matchingIds[0]);
       if (curriculum) {
@@ -89,8 +136,9 @@ function App() {
         }, 800);
       }
     } else {
-      // No matches - close the panel
+      // No matches - close the panel and clear comparison
       setSelectedCurriculum(null);
+      setComparisonList([]);
     }
   }, [filterCurriculums, flyToLocation]);
 
@@ -433,6 +481,13 @@ function App() {
       <CurriculumPopup
         curriculum={selectedCurriculum}
         onClose={closePopup}
+        comparisonList={comparisonList}
+        activeComparisonTab={activeComparisonTab}
+        setActiveComparisonTab={setActiveComparisonTab}
+        addToComparison={addToComparison}
+        removeFromComparison={removeFromComparison}
+        isInComparison={isInComparison}
+        allCurriculums={curriculums}
       />
 
       <TalentMigration
