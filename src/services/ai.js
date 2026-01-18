@@ -1,7 +1,16 @@
 import { curriculums } from '../data/curriculums';
 
-const GEMINI_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY || 'AIzaSyCZZxf4nXWaoSpcJ25oGZMo_IfExn4AB5g';
-const ELEVENLABS_API_KEY = import.meta.env.VITE_ELEVENLABS_API_KEY || 'sk_e9eecc99ac9a30167633902187fcb3fb0e8a74329cd32bb0';
+const GEMINI_API_KEY = import.meta.env.VITE_GOOGLE_API_KEY;
+const ELEVENLABS_API_KEY = import.meta.env.VITE_ELEVENLABS_API_KEY;
+
+// Validate API keys on module load
+if (!GEMINI_API_KEY) {
+  console.warn('VITE_GOOGLE_API_KEY is not set in environment variables. Gemini API will not work.');
+}
+
+if (!ELEVENLABS_API_KEY) {
+  console.warn('VITE_ELEVENLABS_API_KEY is not set in environment variables. ElevenLabs TTS will not work.');
+}
 
 // Conversation history for context
 let conversationHistory = [];
@@ -76,6 +85,15 @@ Examples:
 - "go ahead" (after AI suggested something) -> proceed with the suggestion
 
 Respond ONLY with valid JSON, no markdown or explanation.`;
+
+  if (!GEMINI_API_KEY) {
+    console.error('Gemini API key is not configured. Please set VITE_GOOGLE_API_KEY in your .env file.');
+    return {
+      matchingIds: [],
+      response: "Voice control is not configured. Please check your API keys.",
+      flyTo: null
+    };
+  }
 
   try {
     const response = await fetch(
@@ -210,6 +228,18 @@ export function stopSpeaking() {
 export async function speak(text) {
   // Stop any currently playing audio first
   stopSpeaking();
+
+  if (!ELEVENLABS_API_KEY) {
+    console.warn('ElevenLabs API key is not configured. Falling back to browser TTS.');
+    // Fallback to browser TTS
+    if ('speechSynthesis' in window) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      speechSynthesis.speak(utterance);
+    }
+    return;
+  }
 
   try {
     const response = await fetch(

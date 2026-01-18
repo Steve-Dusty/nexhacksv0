@@ -9,8 +9,7 @@
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 40px 0;
+  padding: 0;
 }
 
 /* Ambient background glow */
@@ -39,11 +38,34 @@
 /* Content wrapper */
 .panel-content {
   position: relative;
-  padding: 0 32px 0 40px;
+  padding: 40px 32px 40px 40px;
   opacity: 0;
   transform: translateX(60px);
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: auto;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Custom scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 255, 200, 0.3) transparent;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 200, 0.3);
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 200, 0.5);
 }
 
 .curriculum-panel.visible .panel-content {
@@ -53,8 +75,8 @@
 
 /* Close button - minimal */
 .panel-close {
-  position: absolute;
-  top: 0;
+  position: fixed;
+  top: 20px;
   right: 32px;
   background: transparent;
   border: none;
@@ -62,7 +84,7 @@
   color: rgba(255, 255, 255, 0.3);
   padding: 8px;
   transition: all 0.3s ease;
-  z-index: 10;
+  z-index: 501;
 }
 
 .panel-close:hover {
@@ -77,10 +99,10 @@
 
 /* Accent line */
 .panel-accent {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  position: fixed;
+  left: calc(420px - 3px);
+  top: 0;
+  bottom: 0;
   width: 3px;
   height: 0;
   background: linear-gradient(
@@ -92,10 +114,12 @@
   );
   border-radius: 2px;
   transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+  pointer-events: none;
+  z-index: 499;
 }
 
 .curriculum-panel.visible .panel-accent {
-  height: 70%;
+  height: 100%;
 }
 
 /* School header */

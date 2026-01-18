@@ -4,6 +4,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { curriculumsGeoJSON, curriculums } from './data/curriculums';
 import CurriculumPopup from './components/CurriculumPopup';
 import VoiceControl from './components/VoiceControl';
+import TalentMigration from './components/TalentMigration';
 import './App.css';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
@@ -432,6 +433,11 @@ function App() {
       <CurriculumPopup
         curriculum={selectedCurriculum}
         onClose={closePopup}
+      />
+
+      <TalentMigration
+        map={map.current}
+        isMapLoaded={isLoaded}
       />
     </div>
   );

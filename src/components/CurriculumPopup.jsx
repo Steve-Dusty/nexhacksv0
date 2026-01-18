@@ -1,4 +1,5 @@
 import './CurriculumPopup.css';
+import Research from './Research';
 
 const formatLabels = {
   'visual-heavy': 'Visual Learning',
@@ -121,6 +122,9 @@ function CurriculumPopup({ curriculum, onClose }) {
             </svg>
           </button>
         </div>
+
+        {/* Research Section - Powered by Woodwide AI */}
+        <Research curriculum={curriculum} />
       </div>
     </div>
   );
