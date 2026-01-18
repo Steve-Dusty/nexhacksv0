@@ -450,9 +450,9 @@ function App() {
 
       <header className="header">
         <div className="header-content">
-          <h1>OPENLEARN</h1>
+          <h1>OpenCurriculum</h1>
           <span className="header-divider"></span>
-          <p>Global Curriculum Marketplace</p>
+          <p>Global Curriculum Platform</p>
         </div>
         <div className="header-stats">
           <div className="stat">

@@ -190,24 +190,51 @@ function VoiceControl({ onResults, onFilterChange }) {
     return 'Speak';
   };
 
+  const getAgentState = () => {
+    if (isSpeaking) return { state: 'speaking', label: 'Speaking', icon: '🔊' };
+    if (isProcessing) return { state: 'thinking', label: 'Thinking', icon: '💭' };
+    if (isListening) return { state: 'listening', label: 'Listening', icon: '🎤' };
+    if (transcript || response) return { state: 'ready', label: 'Ready', icon: '✨' };
+    return { state: 'idle', label: 'Idle', icon: '💤' };
+  };
+
+  const agentState = getAgentState();
+
   return (
     <div className={`voice-overlay ${getOverlayClass()}`}>
+      {/* Left-side Transcript Panel */}
+      <div className={`transcript-panel ${(transcript || response) ? 'visible' : ''}`}>
+        <div className="transcript-header">
+          <div className={`agent-status ${agentState.state}`}>
+            <span className="agent-icon">{agentState.icon}</span>
+            <span className="agent-label">{agentState.label}</span>
+            <span className="agent-dot"></span>
+          </div>
+          <span className="transcript-title">Conversation</span>
+        </div>
+
+        <div className="transcript-content">
+          {transcript && (
+            <div className="transcript-message user">
+              <div className="message-label">You</div>
+              <div className="message-text">{transcript}</div>
+            </div>
+          )}
+          {response && (
+            <div className="transcript-message assistant">
+              <div className="message-label">Assistant</div>
+              <div className="message-text">{response}</div>
+            </div>
+          )}
+        </div>
+      </div>
+
       <div className="voice-bottom-area">
         {/* Waveform visualization */}
         <div className="voice-waveform">
           {[...Array(15)].map((_, i) => (
             <div key={i} className="wave-bar" />
           ))}
-        </div>
-
-        {/* Floating text display */}
-        <div className="voice-text-display">
-          <div className={`voice-transcript ${transcript ? 'visible' : ''}`}>
-            "{transcript}"
-          </div>
-          <div className={`voice-response ${response ? 'visible' : ''}`}>
-            {response}
-          </div>
         </div>
 
         {/* Main orb button */}

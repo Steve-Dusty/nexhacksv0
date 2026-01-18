@@ -16,6 +16,26 @@ import {
 } from 'recharts';
 import './Research.css';
 
+// Helper function to safely format values, returns 'N/A' if invalid
+const safeValue = (value, formatter = (v) => v) => {
+  if (value === null || value === undefined || isNaN(value) || !isFinite(value)) {
+    return 'N/A';
+  }
+  return formatter(value);
+};
+
+// Format percentage from decimal (0.85 -> "85%")
+const formatPercent = (value) => safeValue(value, (v) => `${Math.round(v * 100)}%`);
+
+// Format salary in k (85000 -> "$85k")
+const formatSalaryK = (value) => safeValue(value, (v) => `$${(v / 1000).toFixed(0)}k`);
+
+// Format months
+const formatMonths = (value) => safeValue(value, (v) => `${v} mo`);
+
+// Format years
+const formatYears = (value) => safeValue(value, (v) => `${v} yrs`);
+
 function Research({ curriculum }) {
   const [researchData, setResearchData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -337,19 +357,19 @@ function Research({ curriculum }) {
           <h4>Career Outcomes</h4>
           <div className="outcomes-metrics-grid">
             <div className="outcome-metric">
-              <span className="outcome-metric-value">{Math.round(curriculum.outcomes.employmentRate * 100)}%</span>
+              <span className="outcome-metric-value">{formatPercent(curriculum.outcomes.employmentRate)}</span>
               <span className="outcome-metric-label">Employment Rate</span>
             </div>
             <div className="outcome-metric">
-              <span className="outcome-metric-value">${(curriculum.outcomes.averageSalary / 1000).toFixed(0)}k</span>
+              <span className="outcome-metric-value">{formatSalaryK(curriculum.outcomes.averageSalary)}</span>
               <span className="outcome-metric-label">Avg Salary</span>
             </div>
             <div className="outcome-metric">
-              <span className="outcome-metric-value">${(curriculum.outcomes.medianSalary / 1000).toFixed(0)}k</span>
+              <span className="outcome-metric-value">{formatSalaryK(curriculum.outcomes.medianSalary)}</span>
               <span className="outcome-metric-label">Median Salary</span>
             </div>
             <div className="outcome-metric">
-              <span className="outcome-metric-value">{curriculum.outcomes.jobPlacementTimeframe} mo</span>
+              <span className="outcome-metric-value">{formatMonths(curriculum.outcomes.jobPlacementTimeframe)}</span>
               <span className="outcome-metric-label">Avg Placement Time</span>
             </div>
           </div>
@@ -373,18 +393,21 @@ function Research({ curriculum }) {
         <div className="industry-card">
           <h4>Industry Distribution</h4>
           <div className="industry-bars">
-            {Object.entries(curriculum.outcomes.industryDistribution).map(([industry, percentage]) => (
-              <div key={industry} className="industry-bar-row">
-                <span className="industry-name">{industry}</span>
-                <div className="industry-bar-container">
-                  <div
-                    className="industry-bar-fill"
-                    style={{ width: `${Math.round(percentage * 100)}%` }}
-                  />
+            {Object.entries(curriculum.outcomes.industryDistribution).map(([industry, percentage]) => {
+              const safePercent = isNaN(percentage) || !isFinite(percentage) ? 0 : percentage;
+              return (
+                <div key={industry} className="industry-bar-row">
+                  <span className="industry-name">{industry}</span>
+                  <div className="industry-bar-container">
+                    <div
+                      className="industry-bar-fill"
+                      style={{ width: `${Math.round(safePercent * 100)}%` }}
+                    />
+                  </div>
+                  <span className="industry-percentage">{Math.round(safePercent * 100)}%</span>
                 </div>
-                <span className="industry-percentage">{Math.round(percentage * 100)}%</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
@@ -395,11 +418,11 @@ function Research({ curriculum }) {
           <h4>Completion Metrics</h4>
           <div className="completion-metrics-grid">
             <div className="completion-metric">
-              <span className="completion-metric-value">{Math.round(curriculum.completion.graduationRate * 100)}%</span>
+              <span className="completion-metric-value">{formatPercent(curriculum.completion.graduationRate)}</span>
               <span className="completion-metric-label">Graduation Rate</span>
             </div>
             <div className="completion-metric">
-              <span className="completion-metric-value">{curriculum.completion.averageDuration} yrs</span>
+              <span className="completion-metric-value">{formatYears(curriculum.completion.averageDuration)}</span>
               <span className="completion-metric-label">Avg Duration</span>
             </div>
           </div>

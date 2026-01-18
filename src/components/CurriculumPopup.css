@@ -10,12 +10,72 @@
   display: flex;
   flex-direction: column;
   padding: 0;
-  transition: width 0.3s ease;
+  transition: width 0.2s ease;
+}
+
+/* Disable transition while resizing */
+.curriculum-panel.resizing {
+  transition: none;
 }
 
 /* Expanded panel for comparison view */
 .curriculum-panel.compare-mode {
-  width: min(90vw, 800px);
+  min-width: 700px;
+}
+
+/* Resize Handle */
+.panel-resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: ew-resize;
+  z-index: 510;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.curriculum-panel.visible .panel-resize-handle {
+  opacity: 1;
+}
+
+.panel-resize-handle:hover {
+  background: linear-gradient(to right, rgba(0, 255, 200, 0.1), transparent);
+}
+
+.panel-resize-handle:hover .resize-grip span {
+  background: rgba(0, 255, 200, 0.8);
+  box-shadow: 0 0 8px rgba(0, 255, 200, 0.4);
+}
+
+.resize-grip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.resize-grip span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(150, 180, 200, 0.4);
+  transition: all 0.2s ease;
+}
+
+/* Active resize state */
+.curriculum-panel.resizing .panel-resize-handle {
+  background: linear-gradient(to right, rgba(0, 255, 200, 0.15), transparent);
+}
+
+.curriculum-panel.resizing .resize-grip span {
+  background: rgba(0, 255, 200, 1);
+  box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
 }
 
 /* Ambient background glow */
@@ -25,11 +85,11 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: 600px;
+  left: -100px;
   background: linear-gradient(
     to left,
     rgba(0, 20, 30, 0.95) 0%,
-    rgba(0, 15, 25, 0.8) 40%,
+    rgba(0, 15, 25, 0.8) 60%,
     transparent 100%
   );
   opacity: 0;

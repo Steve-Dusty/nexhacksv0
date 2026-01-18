@@ -223,13 +223,14 @@ export function generateRealisticOutcomes(curriculum) {
   };
   const multiplier = tierMultipliers[tier];
 
-  // Format multipliers
+  // Format multipliers - all properties must be defined to avoid NaN
+  const defaultFormatMult = { employment: 1.0, satisfaction: 1.0, graduation: 1.0, difficulty: 1.0, gpa: 1.0 };
   const formatMultipliers = {
-    'project-based': { employment: 1.08, satisfaction: 1.05 },
-    'visual-heavy': { satisfaction: 1.03, graduation: 1.02 },
-    'theory-heavy': { difficulty: 1.15, gpa: 0.97, graduation: 0.95 }
+    'project-based': { ...defaultFormatMult, employment: 1.08, satisfaction: 1.05 },
+    'visual-heavy': { ...defaultFormatMult, satisfaction: 1.03, graduation: 1.02 },
+    'theory-heavy': { ...defaultFormatMult, difficulty: 1.15, gpa: 0.97, graduation: 0.95 }
   };
-  const formatMult = formatMultipliers[curriculum.format] || { employment: 1.0, satisfaction: 1.0, graduation: 1.0, difficulty: 1.0, gpa: 1.0 };
+  const formatMult = formatMultipliers[curriculum.format] || defaultFormatMult;
 
   // Difficulty rating (1-10, varies by format and tier)
   let baseDifficulty = 5.5;

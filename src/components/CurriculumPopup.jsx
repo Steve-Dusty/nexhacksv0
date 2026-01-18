@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import './CurriculumPopup.css';
 import Research from './Research';
 import ComparisonView from './ComparisonView';
@@ -44,7 +44,43 @@ function CurriculumPopup({
   allCurriculums = []
 }) {
   const [showAddMenu, setShowAddMenu] = useState(false);
+  const [panelWidth, setPanelWidth] = useState(420);
+  const [isResizing, setIsResizing] = useState(false);
   const addMenuRef = useRef(null);
+  const panelRef = useRef(null);
+
+  // Handle resize drag
+  const handleMouseDown = useCallback((e) => {
+    e.preventDefault();
+    setIsResizing(true);
+  }, []);
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!isResizing) return;
+      const newWidth = window.innerWidth - e.clientX;
+      // Clamp between 320 and 900 pixels
+      setPanelWidth(Math.max(320, Math.min(900, newWidth)));
+    };
+
+    const handleMouseUp = () => {
+      setIsResizing(false);
+    };
+
+    if (isResizing) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = 'ew-resize';
+      document.body.style.userSelect = 'none';
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    };
+  }, [isResizing]);
 
   // Close add menu when clicking outside
   useEffect(() => {
@@ -108,8 +144,27 @@ function CurriculumPopup({
   // Determine if we're in comparison mode (2+ items or showing compare tab)
   const inCompareMode = comparisonList.length >= 2;
 
+  // Auto-expand for compare mode
+  const effectiveWidth = inCompareMode ? Math.max(panelWidth, 700) : panelWidth;
+
   return (
-    <div className={`curriculum-panel ${curriculum || comparisonList.length > 0 ? 'visible' : ''} ${inCompareMode ? 'compare-mode' : ''}`}>
+    <div
+      ref={panelRef}
+      className={`curriculum-panel ${curriculum || comparisonList.length > 0 ? 'visible' : ''} ${inCompareMode ? 'compare-mode' : ''} ${isResizing ? 'resizing' : ''}`}
+      style={{ width: `${effectiveWidth}px` }}
+    >
+      {/* Resize Handle */}
+      <div
+        className="panel-resize-handle"
+        onMouseDown={handleMouseDown}
+      >
+        <div className="resize-grip">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
       <div className="panel-content">
         {/* Accent line */}
         <div className="panel-accent" />
